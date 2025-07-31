@@ -35,11 +35,11 @@ export default function VoiceInputButton({
     };
   }, []);
 
-  const startListening = async () => {
+  const startListening = () => {
     if (!isSupported || disabled) {
       toast({
         title: "Voice input not available",
-        description: `Speech recognition is not supported in this browser. Supported: ${isSupported}, Disabled: ${disabled}`,
+        description: "Speech recognition is not supported in this browser.",
         variant: "destructive"
       });
       return;
@@ -48,7 +48,7 @@ export default function VoiceInputButton({
     setIsListening(true);
     setInterimTranscript('');
 
-    await voiceService.startListening(
+    voiceService.startListening(
       (transcript, isInterim) => {
         if (isInterim) {
           setInterimTranscript(transcript);
@@ -113,30 +113,27 @@ export default function VoiceInputButton({
   };
 
   const stopListening = () => {
+    voiceService.stopListening();
+    setIsListening(false);
+    setInterimTranscript('');
+    
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
-    
-    voiceService.stopListening();
-    setIsListening(false);
-    setInterimTranscript('');
   };
 
-  const handleClick = async () => {
-    if (disabled) return;
-    
+  const handleClick = () => {
     if (isListening) {
       stopListening();
     } else {
-      await startListening();
+      startListening();
     }
   };
 
-  // Always show the button, but show error if not supported
-  // if (!isSupported) {
-  //   return null; // Don't show button if not supported
-  // }
+  if (!isSupported) {
+    return null; // Don't show button if not supported
+  }
 
   return (
     <div className="relative">

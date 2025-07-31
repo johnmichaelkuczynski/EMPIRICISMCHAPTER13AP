@@ -304,15 +304,7 @@ export default function RewriteModal({
                   <div className="absolute top-2 right-2">
                     <VoiceInputButton
                       onTranscript={(text) => {
-                        // Append to existing instructions instead of replacing
-                        const currentInstructions = instructions.trim();
-                        const newText = text.trim();
-                        
-                        if (currentInstructions && newText) {
-                          setInstructions(currentInstructions + " " + newText);
-                        } else {
-                          setInstructions(newText);
-                        }
+                        setInstructions(text);
                         // Do NOT auto-submit for rewrite modal - just insert text
                       }}
                       disabled={rewriteMutation.isPending}
